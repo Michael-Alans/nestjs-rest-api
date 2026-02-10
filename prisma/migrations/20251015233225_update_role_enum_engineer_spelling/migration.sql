@@ -1,0 +1,17 @@
+/*
+  Warnings:
+
+  - The values [ENFINEER] on the enum `Role` will be removed. If these variants are still used in the database, this will fail.
+
+*/
+-- AlterEnum
+BEGIN;
+CREATE TYPE "Role_new" AS ENUM ('INTERN', 'ENGINEER', 'ADMIN');
+ALTER TABLE "Employee" ALTER COLUMN "Role" TYPE "Role_new" USING ("Role"::text::"Role_new");
+ALTER TYPE "Role" RENAME TO "Role_old";
+ALTER TYPE "Role_new" RENAME TO "Role";
+DROP TYPE "public"."Role_old";
+COMMIT;
+
+-- DropIndex
+DROP INDEX "public"."Employee_name_key";
